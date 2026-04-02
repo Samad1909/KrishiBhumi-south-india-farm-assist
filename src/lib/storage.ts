@@ -94,6 +94,14 @@ export function addListing(listing: Omit<Listing, 'id' | 'createdAt'>): Listing 
   return l;
 }
 
+// Backward compat: normalize old listings missing imagePaths
+function normalizeListing(l: any): Listing {
+  return {
+    ...l,
+    imagePaths: l.imagePaths || (l.imagePath ? [l.imagePath] : []),
+  };
+}
+
 export function getListingById(id: string): Listing | undefined {
   return getListings().find(l => l.id === id);
 }
