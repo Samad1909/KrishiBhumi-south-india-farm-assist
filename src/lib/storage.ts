@@ -100,8 +100,11 @@ export function getListingById(id: string): Listing | undefined {
 // User profile
 export function getProfile(): User {
   const stored = localStorage.getItem('user_profile');
-  if (stored) return JSON.parse(stored);
-  return { id: '1', name: 'Farmer', phone: '', location: '' };
+  if (stored) {
+    const parsed = JSON.parse(stored);
+    return { district: '', pincode: '', crops: [], ...parsed };
+  }
+  return { id: '1', name: 'Farmer', phone: '', location: '', district: '', pincode: '', crops: [] };
 }
 
 export function saveProfile(user: User) {
