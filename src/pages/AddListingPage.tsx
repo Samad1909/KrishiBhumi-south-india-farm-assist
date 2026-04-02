@@ -1,13 +1,31 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sprout, ArrowLeft } from "lucide-react";
+import { Sprout, ArrowLeft, Upload, X, ImageIcon } from "lucide-react";
 import { addListing } from "@/lib/storage";
 
 export default function AddListingPage() {
   const navigate = useNavigate();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState({ title: "", location: "", acres: "", price: "", type: "sale" as "sale" | "lease" });
+  const [images, setImages] = useState<string[]>([]);
 
   const update = (key: string, value: string) => setForm(f => ({ ...f, [key]: value }));
+
+  const handleFiles = (files: FileList | null) => {
+    if (!files) return;
+    Array.from(files).forEach(file => {
+      if (!file.type.match(/^image\/(jpeg|jpg|png)$/)) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          setImages(prev => [...prev, reader.result as string]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeImage = (index: number) => setImages(prev => prev.filter((_, i) => i !== index));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,7 +36,7 @@ export default function AddListingPage() {
       acres: Number(form.acres) || 0,
       price: Number(form.price) || 0,
       type: form.type,
-      imagePath: "",
+      imagePaths: images,
     });
     navigate("/listings");
   };
@@ -70,6 +88,51 @@ export default function AddListingPage() {
               ))}
             </div>
           </div>
+
+          {/* Land Images */}
+          <div>
+            <label className="text-sm font-medium text-foreground mb-1 block">Land Images</label>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/jpg,image/png"
+              multiple
+              className="hidden"
+              onChange={e => handleFiles(e.target.files)}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              onDragOver={e => { e.preventDefault(); e.stopPropagation(); }}
+              onDrop={e => { e.preventDefault(); e.stopPropagation(); handleFiles(e.dataTransfer.files); }}
+              className="w-full flex flex-col items-center justify-center gap-2 px-4 py-8 rounded-xl border-2 border-dashed border-input bg-muted/30 text-muted-foreground hover:bg-muted/50 hover:border-primary/30 transition-colors cursor-pointer"
+            >
+              <Upload className="h-6 w-6" />
+              <span className="text-sm font-medium">Upload Land Images</span>
+              <span className="text-xs">JPG, JPEG, PNG supported</span>
+            </button>
+          </div>
+
+          {/* Image Previews */}
+          {images.length > 0 && (
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Uploaded Images</label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                {images.map((img, i) => (
+                  <div key={i} className="relative group rounded-xl overflow-hidden border border-border aspect-square bg-muted/30">
+                    <img src={img} alt={`Land ${i + 1}`} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(i)}
+                      className="absolute top-1.5 right-1.5 p-1 rounded-full bg-background/80 text-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <button type="submit" className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity">
             Post Listing

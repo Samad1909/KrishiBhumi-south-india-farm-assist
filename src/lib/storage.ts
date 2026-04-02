@@ -83,7 +83,7 @@ export function addDiseaseScan(scan: Omit<DiseaseScan, 'id'>): DiseaseScan {
 
 // Listings
 export function getListings(): Listing[] {
-  return getStore<Listing>('listings');
+  return getStore<Listing>('listings').map(normalizeListing);
 }
 
 export function addListing(listing: Omit<Listing, 'id' | 'createdAt'>): Listing {
