@@ -1,12 +1,22 @@
-import { useEffect, useState } from "react";
-import { Sprout, Thermometer, Droplets, CloudRain, Wind, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { Sprout, Thermometer, Droplets, CloudRain, Wind, RefreshCw, Leaf } from "lucide-react";
 import { motion } from "framer-motion";
-import { getWeatherData } from "@/lib/ai-responses";
+import { getWeatherData, getCropAdvisory } from "@/lib/ai-responses";
+import { getProfile } from "@/lib/storage";
 
 export default function WeatherPage() {
-  const [weather, setWeather] = useState(getWeatherData);
+  const profile = getProfile();
+  const district = profile.district || "";
+  const crops = profile.crops || [];
 
-  const refresh = () => setWeather(getWeatherData());
+  const [weather, setWeather] = useState(() => getWeatherData(district));
+  const [advisory, setAdvisory] = useState(() => getCropAdvisory(crops, weather.rainfall, weather.humidity, weather.temperature));
+
+  const refresh = () => {
+    const w = getWeatherData(district);
+    setWeather(w);
+    setAdvisory(getCropAdvisory(crops, w.rainfall, w.humidity, w.temperature));
+  };
 
   const cards = [
     { icon: Thermometer, label: "Temperature", value: `${weather.temperature}°C`, color: "text-accent" },
@@ -29,6 +39,17 @@ export default function WeatherPage() {
 
       <div className="flex-1 overflow-y-auto px-4 md:px-6 py-6">
         <div className="max-w-lg mx-auto space-y-6">
+          {/* District header */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <h2 className="text-base font-semibold">
+              Weather for {district || "your region"}
+            </h2>
+            {!district && (
+              <p className="text-xs text-muted-foreground mt-1">Set your district in Profile for localized weather.</p>
+            )}
+          </motion.div>
+
+          {/* Weather cards */}
           <div className="grid grid-cols-2 gap-3">
             {cards.map((c, i) => (
               <motion.div
@@ -45,11 +66,13 @@ export default function WeatherPage() {
             ))}
           </div>
 
+          {/* Forecast */}
           <div className="p-4 rounded-2xl bg-secondary/50 border border-border">
             <h3 className="font-semibold text-sm mb-1">Forecast</h3>
             <p className="text-sm text-muted-foreground">{weather.forecast}</p>
           </div>
 
+          {/* General advisory */}
           <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20">
             <h3 className="font-semibold text-sm mb-1">Farming Advisory</h3>
             <p className="text-sm text-foreground/80">
@@ -60,6 +83,34 @@ export default function WeatherPage() {
                 : "Good conditions for fieldwork. Consider planting or applying fertilizers today."}
             </p>
           </div>
+
+          {/* Crop-specific advisory */}
+          {advisory.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="text-base font-semibold border-b border-border pb-2">Crop Advisory</h2>
+              {advisory.map((item, i) => (
+                <motion.div
+                  key={item.crop}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + i * 0.08 }}
+                  className="p-4 rounded-2xl bg-card border border-border flex items-start gap-3"
+                >
+                  <Leaf className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-medium text-sm">{item.crop}</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">{item.advisory}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {crops.length === 0 && (
+            <div className="p-4 rounded-2xl bg-muted/50 border border-border text-center">
+              <p className="text-sm text-muted-foreground">Add your crops in Profile to get personalized crop advisory.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
