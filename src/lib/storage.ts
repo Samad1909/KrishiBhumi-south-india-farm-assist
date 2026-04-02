@@ -33,7 +33,8 @@ export interface Listing {
   acres: number;
   price: number;
   type: 'sale' | 'lease';
-  imagePath: string;
+  imagePath?: string;
+  imagePaths: string[];
   createdAt: string;
   userId?: string;
 }
@@ -80,9 +81,17 @@ export function addDiseaseScan(scan: Omit<DiseaseScan, 'id'>): DiseaseScan {
   return s;
 }
 
+// Backward compat: normalize old listings missing imagePaths
+function normalizeListing(l: any): Listing {
+  return {
+    ...l,
+    imagePaths: l.imagePaths || (l.imagePath ? [l.imagePath] : []),
+  };
+}
+
 // Listings
 export function getListings(): Listing[] {
-  return getStore<Listing>('listings');
+  return getStore<Listing>('listings').map(normalizeListing);
 }
 
 export function addListing(listing: Omit<Listing, 'id' | 'createdAt'>): Listing {
