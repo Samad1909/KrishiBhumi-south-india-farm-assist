@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { Sprout, ArrowLeft, MapPin } from "lucide-react";
+import { Sprout, ArrowLeft, MapPin, ImageIcon } from "lucide-react";
 import { getListingById } from "@/lib/storage";
 
 export default function ListingDetailPage() {
@@ -16,6 +16,8 @@ export default function ListingDetailPage() {
     );
   }
 
+  const images = listing.imagePaths || [];
+
   return (
     <div className="flex flex-col h-full">
       <header className="flex items-center gap-2 px-4 md:px-6 py-3 border-b border-border bg-background/80 backdrop-blur-sm">
@@ -28,6 +30,17 @@ export default function ListingDetailPage() {
 
       <div className="flex-1 overflow-y-auto px-4 md:px-6 py-6">
         <div className="max-w-lg mx-auto space-y-4">
+          {/* Image Gallery */}
+          {images.length > 0 && (
+            <div className="grid grid-cols-2 gap-2">
+              {images.map((img, i) => (
+                <div key={i} className={`rounded-2xl overflow-hidden border border-border ${i === 0 && images.length > 1 ? "col-span-2 aspect-video" : "aspect-square"}`}>
+                  <img src={img} alt={`${listing.title} ${i + 1}`} className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+          )}
+
           <h2 className="text-2xl font-bold" style={{ fontFamily: 'var(--font-display)' }}>{listing.title}</h2>
           <p className="text-muted-foreground flex items-center gap-1"><MapPin className="h-4 w-4" /> {listing.location}</p>
 

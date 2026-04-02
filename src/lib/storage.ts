@@ -81,6 +81,14 @@ export function addDiseaseScan(scan: Omit<DiseaseScan, 'id'>): DiseaseScan {
   return s;
 }
 
+// Backward compat: normalize old listings missing imagePaths
+function normalizeListing(l: any): Listing {
+  return {
+    ...l,
+    imagePaths: l.imagePaths || (l.imagePath ? [l.imagePath] : []),
+  };
+}
+
 // Listings
 export function getListings(): Listing[] {
   return getStore<Listing>('listings').map(normalizeListing);
@@ -92,14 +100,6 @@ export function addListing(listing: Omit<Listing, 'id' | 'createdAt'>): Listing 
   listings.push(l);
   setStore('listings', listings);
   return l;
-}
-
-// Backward compat: normalize old listings missing imagePaths
-function normalizeListing(l: any): Listing {
-  return {
-    ...l,
-    imagePaths: l.imagePaths || (l.imagePath ? [l.imagePath] : []),
-  };
 }
 
 export function getListingById(id: string): Listing | undefined {
