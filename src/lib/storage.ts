@@ -33,7 +33,8 @@ export interface Listing {
   acres: number;
   price: number;
   type: 'sale' | 'lease';
-  imagePath: string;
+  imagePath?: string;
+  imagePaths: string[];
   createdAt: string;
   userId?: string;
 }
