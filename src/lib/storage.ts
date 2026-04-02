@@ -5,6 +5,9 @@ export interface User {
   name: string;
   phone: string;
   location: string;
+  district?: string;
+  pincode?: string;
+  crops?: string[];
 }
 
 export interface ChatMessage {
