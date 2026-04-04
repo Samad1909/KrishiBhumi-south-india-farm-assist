@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:mobile": "npm run build && npx cap sync",
+    "android": "npx cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.0",
