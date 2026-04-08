@@ -1,73 +1,294 @@
-# Welcome to your Lovable project
+# 🌱 FarmAI — AI Powered Farming Assistant
 
-## Project info
+FarmAI is an AI-powered farming assistant designed for farmers in **Kerala and Southern Karnataka**, providing **regional language support**, **crop advisory**, **weather forecasting**, and a **farmland leasing platform**.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This project helps farmers make **data-driven decisions** to improve crop yield and reduce losses.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+# 🚀 Features
 
-**Use Lovable**
+## 🌾 AI Farming Assistant
+- AI Chat support for farming queries  
+- Regional language assistance  
+- Smart crop suggestions  
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 🌦 Weather Advisory
+- Real-time weather forecasting  
+- District-based weather detection  
+- Crop-specific farming recommendations  
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🦠 Crop Disease Detection
+- Upload crop images  
+- AI-powered disease detection  
+- Treatment suggestions  
 
-**Use your preferred IDE**
+## 🏞 Land Leasing Platform (USP)
+- Farmers can upload land for leasing  
+- Image upload support  
+- Land details with price & acreage  
+- View and explore listings  
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 👤 Farmer Profile
+- Name & Location  
+- District & Pincode  
+- Crops grown  
+- Personalized crop advisory  
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+---
 
-Follow these steps:
+# 🛠 Tech Stack
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Frontend
+- React  
+- TypeScript  
+- Vite  
+- Tailwind CSS  
+- ShadCN UI  
+- Framer Motion  
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Backend
+- Node.js  
+- Express.js  
+- MongoDB  
+- Mongoose  
 
-# Step 3: Install the necessary dependencies.
-npm i
+## APIs
+- OpenWeatherMap API (Weather Forecast)  
+- AI Model API (Crop Disease Detection & Chatbot)  
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+---
+
+# 📂 Project Structure
+FarmAI
+│
+├── frontend
+│   ├── pages
+│   ├── components
+│   ├── lib
+│   └── assets
+│
+├── backend
+│   ├── routes
+│   ├── models
+│   └── server.js
+│
+└── README.md
+---
+
+# ⚙️ Installation & Setup
+
+## 1. Clone Repository
+
+```bash
+git clone <your-repo-url>
+cd soil-soothe-ai
+Or download ZIP → Extract → Open in VS Code
+
+---
+
+# Step 2 — Install Dependencies
+
+Install frontend dependencies from root folder:
+
+```bash
+npm install
+```
+
+---
+
+# Step 3 — Setup Backend
+
+Navigate to backend folder:
+
+```bash
+cd backend
+npm install
+```
+
+---
+
+# Step 4 — Setup Environment Variables
+
+Create `.env` file inside **backend** folder:
+
+```
+PORT=5001
+MONGO_URI=mongodb://127.0.0.1:27017/farmai
+OPENWEATHER_API_KEY=your_openweather_api_key
+```
+
+---
+
+# Step 5 — Start MongoDB
+
+Open MongoDB Compass
+
+Connect using:
+
+```
+mongodb://127.0.0.1:27017
+```
+
+Create Database:
+
+```
+farmai
+```
+
+Collections will be created automatically:
+
+- listings  
+- profile  
+- chat  
+- disease_scans  
+
+---
+
+# Step 6 — Run Backend Server
+
+Inside backend folder:
+
+```bash
+node server.js
+```
+
+You should see:
+
+```
+Connected to MongoDB
+Server running on port 5001
+```
+
+Backend URL:
+
+```
+http://localhost:5001
+```
+
+---
+
+# Step 7 — Run Frontend
+
+Open new terminal
+
+Go to project root folder:
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Frontend URL:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+http://localhost:8080
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Step 8 — Verify Application
 
-## What technologies are used for this project?
+Open browser:
 
-This project is built with:
+```
+http://localhost:8080
+```
 
-- Vite
-- TypeScript
+Check:
+
+- Create profile  
+- Weather advisory  
+- AI chat  
+- Disease detection  
+- Land listing  
+- Image upload  
+- MongoDB storage  
+
+---
+
+# Step 9 — Convert to Mobile App (Optional)
+
+Install Capacitor:
+
+```bash
+npm install @capacitor/core @capacitor/cli
+```
+
+Initialize:
+
+```bash
+npx cap init
+```
+
+Add Android:
+
+```bash
+npx cap add android
+```
+
+Build App:
+
+```bash
+npm run build
+npx cap sync
+npx cap open android
+```
+
+Run on Android Studio emulator or device
+
+---
+
+# Default Ports
+
+Frontend  
+```
+http://localhost:8080
+```
+
+Backend  
+```
+http://localhost:5001
+```
+
+MongoDB  
+```
+mongodb://127.0.0.1:27017
+```
+
+---
+
+# Tech Stack
+
+Frontend
 - React
-- shadcn-ui
+- TypeScript
 - Tailwind CSS
+- ShadCN UI
 
-## How can I deploy this project?
+Backend
+- Node.js
+- Express
+- MongoDB
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+APIs
+- OpenWeatherMap API
+- AI Model APIs
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+# Features
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- AI Farming Assistant  
+- Weather Advisory  
+- Crop Disease Detection  
+- Farmer Profile  
+- Land Leasing Platform  
+- Image Upload  
+- MongoDB Integration  
+- Mobile App Ready  
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
+
+# FarmAI
+
+AI Powered Farming Assistant for Kerala & Karnataka Farmers 🌾

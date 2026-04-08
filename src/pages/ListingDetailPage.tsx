@@ -1,20 +1,28 @@
 import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { Sprout, ArrowLeft, MapPin, ImageIcon } from "lucide-react";
-import { getListingById } from "@/lib/storage";
+import { getListingById, type Listing } from "@/lib/storage";
 
 export default function ListingDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const listing = getListingById(id || "");
+  const [listing, setListing] = useState<Listing | null>(null);
 
-  if (!listing) {
-    return (
-      <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
-        <p>Listing not found</p>
-        <button onClick={() => navigate("/listings")} className="mt-3 text-primary text-sm">Back to listings</button>
-      </div>
-    );
+useEffect(() => {
+  if (id) {
+    getListingById(id).then(data => {
+      if (data) setListing(data);
+    });
   }
+}, [id]);
+
+if (!listing) {
+  return (
+    <div className="flex items-center justify-center h-full text-muted-foreground">
+      Loading listing...
+    </div>
+  );
+}
 
   const images = listing.imagePaths || [];
 

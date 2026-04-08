@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Sprout, MapPin, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { getListings, type Listing } from "@/lib/storage";
 import { Link } from "react-router-dom";
 
 export default function ListingsPage() {
-  const [listings] = useState<Listing[]>(getListings);
+  const [listings, setListings] = useState<Listing[]>([]);
+
+useEffect(() => {
+  getListings().then(setListings);
+}, []);
 
   return (
     <div className="flex flex-col h-full">
