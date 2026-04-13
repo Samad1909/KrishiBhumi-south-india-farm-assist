@@ -60,21 +60,8 @@ This project helps farmers make **data-driven decisions** to improve crop yield 
 ---
 
 # 📂 Project Structure
-FarmAI
-│
-├── frontend
-│   ├── pages
-│   ├── components
-│   ├── lib
-│   └── assets
-│
-├── backend
-│   ├── routes
-│   ├── models
-│   └── server.js
-│
-└── README.md
----
+<img width="603" height="309" alt="Screenshot 2026-04-13 at 11 21 24 PM" src="https://github.com/user-attachments/assets/36dbffed-541e-4237-af0f-9bcf82838f9e" />
+
 
 # ⚙️ Installation & Setup
 
