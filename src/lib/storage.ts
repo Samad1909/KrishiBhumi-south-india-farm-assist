@@ -29,12 +29,21 @@ export interface DiseaseScan {
 export interface Listing {
   _id?: string;
   id?: string;
+
   title: string;
   location: string;
   acres: number;
   price: number;
+
   type: 'sale' | 'lease';
+
+  // NEW FIELDS
+  yieldAmount?: string;
+  yieldUnit?: string;
+  phone?: string;
+
   imagePaths: string[];
+
   createdAt?: string;
   userId?: string;
 }

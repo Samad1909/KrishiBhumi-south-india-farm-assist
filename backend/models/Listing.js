@@ -1,16 +1,16 @@
 const mongoose = require("mongoose");
 
-const listingSchema = new mongoose.Schema(
-  {
-    title: { type: String, required: true },
-    location: { type: String, default: "" },
-    acres: { type: String, default: "" },
-    price: { type: String, default: "" },
-    type: { type: String, default: "sale" },
-    imagePaths: { type: [String], default: [] },
-    createdAt: { type: Date, default: Date.now },
-  },
-  { timestamps: true }
-);
-
-module.exports = mongoose.model("Listing", listingSchema);
+module.exports = mongoose.model("Listing", new mongoose.Schema({
+  userId: String,
+  title: String,
+  location: String,
+  acres: Number,
+  price: Number,
+  type: String,
+  yieldAmount: String,
+  yieldUnit: String,
+  phone: String,
+  images: [String],
+  status: { type: String, default: "active" },
+  views: { type: Number, default: 0 }
+}, { timestamps: true }));
